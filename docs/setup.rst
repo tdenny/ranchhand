@@ -154,3 +154,22 @@ First-time rollout
 
 4. Run the "Ranchhand frontend tests" workflow manually (``workflow_dispatch``)
    on ``main`` to deploy, then open ``terraform output frontend_url``.
+
+Telemetry 
+=========
+
+The API exports traces over OTLP when the endpoint and instance
+ID are set; leave them empty to disable it.
+
+1. Set the repository variables ``GRAFANA_OTLP_ENDPOINT`` (for example
+   ``https://otlp-gateway-prod-us-east-2.grafana.net/otlp``) and
+   ``GRAFANA_INSTANCE_ID``.
+
+2. Apply once so Terraform creates the ``/ranchhand/grafana-otlp-token`` SSM
+   parameter with a placeholder value. Then set the real access token outside
+   Terraform, so it never enters TF state:
+
+   .. code-block:: bash
+
+      aws ssm put-parameter --name /ranchhand/grafana-otlp-token \
+        --type SecureString --overwrite --value '<token>'
