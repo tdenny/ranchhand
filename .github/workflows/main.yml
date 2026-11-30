@@ -31,6 +31,11 @@ env:
   TF_VAR_github_repository_id: ${{ github.repository_id }}
   TF_VAR_grafana_otlp_endpoint: ${{ vars.GRAFANA_OTLP_ENDPOINT }}
   TF_VAR_grafana_instance_id: ${{ vars.GRAFANA_INSTANCE_ID }}
+  TF_VAR_grafana_loki_endpoint: ${{ vars.GRAFANA_LOKI_ENDPOINT }}
+  TF_VAR_grafana_loki_user: ${{ vars.GRAFANA_LOKI_USER }}
+  # Prebuilt x86_64 release zip; bump both together.
+  LAMBDA_PROMTAIL_VERSION: v1.0.3
+  LAMBDA_PROMTAIL_SHA256: 16c9f3d919841acdc81cffe6bbab304af4d58b61b38d3d073e831212fa52fa22
 
 defaults:
   run:
@@ -136,6 +141,23 @@ jobs:
                       --only-binary=:all:
           cp -r ../backend/src/. ./.build/package
 
+      - name: Cache lambda-promtail
+        id: promtail-cache
+        uses: actions/cache@v6
+        with:
+          path: infra/.build/lambda-promtail.zip
+          key: lambda-promtail-${{ env.LAMBDA_PROMTAIL_VERSION }}-${{ env.LAMBDA_PROMTAIL_SHA256 }}
+
+      - name: Download lambda-promtail
+        if: steps.promtail-cache.outputs.cache-hit != 'true'
+        run: |
+          curl --fail --silent --show-error --location \
+               --output .build/lambda-promtail.zip \
+               "https://github.com/grafana/lambda-promtail/releases/download/${LAMBDA_PROMTAIL_VERSION}/lambda-promtail-${LAMBDA_PROMTAIL_VERSION}.zip"
+
+      - name: Verify lambda-promtail
+        run: echo "${LAMBDA_PROMTAIL_SHA256}  .build/lambda-promtail.zip" | sha256sum --check
+
       - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_PLAN_ROLE_ARN }}
@@ -190,6 +212,23 @@ jobs:
                       --python-version 3.13 \
                       --only-binary=:all:
           cp -r ../backend/src/. ./.build/package
+
+      - name: Cache lambda-promtail
+        id: promtail-cache
+        uses: actions/cache@v6
+        with:
+          path: infra/.build/lambda-promtail.zip
+          key: lambda-promtail-${{ env.LAMBDA_PROMTAIL_VERSION }}-${{ env.LAMBDA_PROMTAIL_SHA256 }}
+
+      - name: Download lambda-promtail
+        if: steps.promtail-cache.outputs.cache-hit != 'true'
+        run: |
+          curl --fail --silent --show-error --location \
+               --output .build/lambda-promtail.zip \
+               "https://github.com/grafana/lambda-promtail/releases/download/${LAMBDA_PROMTAIL_VERSION}/lambda-promtail-${LAMBDA_PROMTAIL_VERSION}.zip"
+
+      - name: Verify lambda-promtail
+        run: echo "${LAMBDA_PROMTAIL_SHA256}  .build/lambda-promtail.zip" | sha256sum --check
 
       - uses: aws-actions/configure-aws-credentials@v6
         with:

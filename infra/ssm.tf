@@ -8,7 +8,18 @@ resource "aws_ssm_parameter" "grafana_otlp_token" {
   }
 }
 
+resource "aws_ssm_parameter" "grafana_loki_token" {
+  name  = "/ranchhand/grafana-loki-token"
+  type  = "SecureString"
+  value = "placeholder-set-out-of-band"
+
+  lifecycle {
+    ignore_changes = [value]
+  }
+}
+
 locals {
+  loki_enabled = var.grafana_loki_endpoint != "" && var.grafana_loki_user != ""
   otel_enabled = var.grafana_otlp_endpoint != "" && var.grafana_instance_id != ""
 
   otel_env = local.otel_enabled ? {
