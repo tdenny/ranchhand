@@ -4,7 +4,7 @@ Enabled only when OTEL_EXPORTER_OTLP_ENDPOINT, GRAFANA_INSTANCE_ID and
 GRAFANA_TOKEN_SSM_ARN are all set; otherwise ``traced`` returns the handler
 untouched and the OpenTelemetry packages are never imported. Telemetry must
 never break the API, so setup failures are logged and tracing is skipped, and
-flush failures are swallowed. """
+flush failures are swallowed."""
 
 import base64
 import functools
