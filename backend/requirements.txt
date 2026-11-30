@@ -1,2 +1,5 @@
 pydantic
 aws-lambda-powertools>=3.38.0
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+opentelemetry-instrumentation-botocore
