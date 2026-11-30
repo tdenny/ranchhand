@@ -48,8 +48,10 @@ resource "aws_lambda_function" "promtail" {
   memory_size   = 128
   timeout       = 60
 
-  filename         = "${path.module}/.build/lambda-promtail.zip"
-  source_code_hash = filebase64sha256("${path.module}/.build/lambda-promtail.zip")
+  filename = "${path.module}/.build/lambda-promtail.zip"
+  # try(): `terraform validate` (lint job) runs without the downloaded zip. At
+  # plan time a missing zip still fails, because the provider can't read `filename`.
+  source_code_hash = try(filebase64sha256("${path.module}/.build/lambda-promtail.zip"), null)
 
   environment {
     variables = {
