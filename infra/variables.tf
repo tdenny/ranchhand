@@ -23,3 +23,15 @@ variable "tf_state_bucket" {
   description = "Name of the S3 bucket holding Terraform state."
   type        = string
 }
+
+variable "grafana_otlp_endpoint" {
+  description = "Grafana Cloud OTLP gateway URL (e.g. https://otlp-gateway-prod-us-east-0.grafana.net/otlp). Leave empty to disable telemetry export."
+  type        = string
+  default     = ""
+}
+
+variable "grafana_instance_id" {
+  description = "Grafana Cloud stack instance ID, used as the OTLP basic-auth username."
+  type        = string
+  default     = ""
+}
