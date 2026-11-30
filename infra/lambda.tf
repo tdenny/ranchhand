@@ -28,13 +28,13 @@ resource "aws_lambda_function" "api" {
   source_code_hash = data.archive_file.api.output_base64sha256
 
   environment {
-    variables = {
+    variables = merge({
       TABLE_NAME = aws_dynamodb_table.herd.name
       LOG_LEVEL  = "INFO"
       API_TOKEN  = random_password.api_token.result
 
       CORS_ALLOW_ORIGIN = local.frontend_origin
-    }
+    }, local.otel_env)
   }
 
   depends_on = [aws_cloudwatch_log_group.api]
