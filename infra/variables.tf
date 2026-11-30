@@ -30,6 +30,18 @@ variable "grafana_otlp_endpoint" {
   default     = ""
 }
 
+variable "grafana_loki_endpoint" {
+  description = "Grafana Cloud Loki push URL (e.g. https://logs-prod-012.grafana.net/loki/api/v1/push). Leave empty to disable log shipping."
+  type        = string
+  default     = ""
+}
+
+variable "grafana_loki_user" {
+  description = "Grafana Cloud Loki user ID (the numeric Logs username, not the stack instance ID), used as the basic-auth username."
+  type        = string
+  default     = ""
+}
+
 variable "grafana_instance_id" {
   description = "Grafana Cloud stack instance ID, used as the OTLP basic-auth username."
   type        = string
