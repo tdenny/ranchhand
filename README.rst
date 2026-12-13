@@ -6,10 +6,6 @@ Ranchhand
    :target: https://github.com/tdenny/ranchhand/actions/workflows/main.yml
    :alt: Ranchhand test and deploy
 
-.. image:: https://github.com/tdenny/ranchhand/actions/workflows/frontend.yml/badge.svg?branch=main
-   :target: https://github.com/tdenny/ranchhand/actions/workflows/frontend.yml
-   :alt: Ranchhand frontend tests
-
 Ranchhand is a simple tool for ranchers to keep track of their animals. It
 keeps a record for each animal, such as its tag number, sex, date of birth and
 medical history, so you always know what is in your herd and how healthy it is.
@@ -86,27 +82,9 @@ changing anything under ``backend/src``::
 Frontend
 --------
 
-The frontend in ``frontend/`` is plain HTML and ES modules with no build step.
-Its one runtime dependency, Choices.js (the sire and dam pickers), is installed
-with npm and loaded straight from ``frontend/node_modules`` through an import
-map in ``index.html``, so run ``npm install`` once first. Modules do not load
-from ``file://``, so serve it on port 8080 (port 8000 is DynamoDB Local, and
-8080 must match ``CORS_ALLOW_ORIGIN``)::
-
-    (cd frontend && npm install)
-    python3 -m http.server 8080 --directory frontend
-
-Open http://localhost:8080 and enter the API token when prompted (``local-token``
-locally). The API base URL is set in ``frontend/js/config.js``. Production
-builds replace that file in the deploy job of ``frontend.yml``; see
-``docs/setup.rst`` for hosting and deploy setup.
-
-Run the frontend tests (``node:test`` with jsdom and a stubbed ``fetch``, so no
-API needs to be running)::
-
-    cd frontend
-    npm install
-    npm test
+The frontend lives in its own repository, `ranchhand-dev/web
+<https://github.com/ranchhand-dev/web>`_. To use it against the local API, serve
+it on port 8080 (to match ``CORS_ALLOW_ORIGIN``); see that repository's README.
 
 Stop DynamoDB Local when finished::
 

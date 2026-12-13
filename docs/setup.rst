@@ -65,8 +65,9 @@ GitHub. The roles are defined in ``infra/github-oidc.tf``.
    ``main`` branch may assume it.
 
 ``gha-ranchhand-frontend-deploy``
-   Writes to the frontend bucket only (list, put and delete objects). Used by the
-   deploy job in ``frontend.yml``. Only the ``main`` branch may assume it.
+   Writes to the frontend bucket only (list, put and delete objects). Currently
+   unused, because frontend deploys are paused. Only the ``main`` branch may
+   assume it.
 
 The roles are named outside the ``ranchhand-*`` pattern so the apply role cannot
 change its own permissions. Create or change them with admin credentials, not
@@ -122,38 +123,12 @@ name from a GitHub repository variable or secret.
 Frontend hosting
 ================
 
-The frontend is served from an S3 bucket with website hosting
-(``infra/s3.tf``).
+The frontend, from `ranchhand-dev/web <https://github.com/ranchhand-dev/web>`_,
+is served from an S3 bucket with website hosting (``infra/s3.tf``). Its website
+origin is the API's ``CORS_ALLOW_ORIGIN``.
 
-First-time rollout
-------------------
-
-1. With admin credentials, apply the changes to ``infra/github-oidc.tf`` (the
-   new ``gha-ranchhand-frontend-deploy`` role and the apply role's S3 access).
-   The apply role cannot grant itself these:
-
-   .. code-block:: bash
-
-      cd infra
-      terraform apply \
-        -target=aws_iam_role.gha_frontend_deploy \
-        -target=aws_iam_role_policy.gha_frontend_deploy \
-        -target=aws_iam_role_policy.gha_apply
-
-2. Merge to ``main`` so the pipeline creates the bucket and sets the API's
-   ``CORS_ALLOW_ORIGIN`` to the website origin (or run ``terraform apply``
-   locally).
-
-3. Read the outputs and configure GitHub (Settings, Secrets and variables, Actions):
-
-   .. code-block:: bash
-
-      terraform output api_endpoint                  # variable API_BASE_URL
-      terraform output frontend_bucket               # variable FRONTEND_BUCKET
-      terraform output gha_frontend_deploy_role_arn  # secret AWS_FRONTEND_DEPLOY_ROLE_ARN
-
-4. Run the "Ranchhand frontend tests" workflow manually (``workflow_dispatch``)
-   on ``main`` to deploy, then open ``terraform output frontend_url``.
+Frontend deploys are paused while the project is split into separate
+repositories. The bucket keeps serving the last deployed version.
 
 Telemetry 
 =========
