@@ -49,3 +49,33 @@ moved {
   from = aws_ssm_parameter.grafana_otlp_token
   to   = module.api.aws_ssm_parameter.grafana_otlp_token
 }
+
+moved {
+  from = aws_cloudwatch_log_group.api_gateway
+  to   = module.api.aws_cloudwatch_log_group.api_gateway
+}
+
+moved {
+  from = aws_apigatewayv2_api.api
+  to   = module.api.aws_apigatewayv2_api.api
+}
+
+moved {
+  from = aws_apigatewayv2_integration.api
+  to   = module.api.aws_apigatewayv2_integration.api
+}
+
+moved {
+  from = aws_apigatewayv2_route.default
+  to   = module.api.aws_apigatewayv2_route.default
+}
+
+moved {
+  from = aws_apigatewayv2_stage.default
+  to   = module.api.aws_apigatewayv2_stage.default
+}
+
+moved {
+  from = aws_lambda_permission.api_gateway
+  to   = module.api.aws_lambda_permission.api_gateway
+}
