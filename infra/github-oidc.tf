@@ -264,18 +264,6 @@ removed {
   lifecycle { destroy = false }
 }
 
-data "aws_iam_policy_document" "gha_frontend_deploy" {
-  statement {
-    actions   = ["s3:ListBucket"]
-    resources = ["arn:aws:s3:::${local.frontend_bucket}"]
-  }
-
-  statement {
-    actions   = ["s3:PutObject", "s3:DeleteObject"]
-    resources = ["arn:aws:s3:::${local.frontend_bucket}/*"]
-  }
-}
-
 output "gha_plan_role_arn" {
   description = "Role for the workflow's terraform plan job."
   value       = aws_iam_role.gha_plan.arn
