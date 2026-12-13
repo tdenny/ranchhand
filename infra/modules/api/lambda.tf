@@ -3,13 +3,6 @@ resource "random_password" "api_token" {
   special = false
 }
 
-data "archive_file" "api" {
-  type        = "zip"
-  source_dir  = "${path.module}/.build/package"
-  output_path = "${path.module}/.build/api.zip"
-  excludes    = ["**/__pycache__/**"]
-}
-
 resource "aws_cloudwatch_log_group" "api" {
   name              = "/aws/lambda/ranchhand-api"
   retention_in_days = 30
@@ -24,16 +17,16 @@ resource "aws_lambda_function" "api" {
   memory_size   = 256
   timeout       = 10
 
-  filename         = data.archive_file.api.output_path
-  source_code_hash = data.archive_file.api.output_base64sha256
+  filename         = var.lambda_zip_path
+  source_code_hash = var.lambda_zip_hash
 
   environment {
     variables = merge({
-      TABLE_NAME = module.api.table_name
+      TABLE_NAME = aws_dynamodb_table.herd.name
       LOG_LEVEL  = "INFO"
       API_TOKEN  = random_password.api_token.result
 
-      CORS_ALLOW_ORIGIN = local.frontend_origin
+      CORS_ALLOW_ORIGIN = var.cors_allow_origin
     }, local.otel_env)
   }
 

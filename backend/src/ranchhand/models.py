@@ -108,7 +108,7 @@ class AnimalIn(BaseModel):
     @field_validator("sire_id", "dam_id")
     @classmethod
     def blank_to_none(cls, value: str | None) -> str | None:
-        # These are GSI keys (see infra/dynamodb.tf); DynamoDB rejects empty strings for them.
+        # These are GSI keys (see the DynamoDB definition in IaC); DynamoDB rejects empty strings for them.
         return value.strip() or None if value is not None else None
 
     @model_validator(mode="after")

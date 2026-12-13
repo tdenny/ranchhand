@@ -5,7 +5,7 @@ Description: Local-testing template for the ranchhand API (deployed via Terrafor
 Globals:
   Function:
     Runtime: python3.13
-    # Deployed as arm64 (infra/lambda.tf); x86_64 here avoids QEMU emulation on an amd64 host.
+    # Deployed as arm64; x86_64 here avoids QEMU emulation on an amd64 host.
     Architectures: [x86_64]
     MemorySize: 256
     Timeout: 10
