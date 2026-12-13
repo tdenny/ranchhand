@@ -1,9 +1,9 @@
-output "table_name" {
-  description = "Name of the herd table."
-  value       = aws_dynamodb_table.herd.name
+output "function_name" {
+  description = "Name of the API Lambda function."
+  value       = aws_lambda_function.api.function_name
 }
 
-output "table_arn" {
-  description = "ARN of the herd table."
-  value       = aws_dynamodb_table.herd.arn
+output "invoke_arn" {
+  description = "ARN API Gateway uses to invoke the API Lambda function."
+  value       = aws_lambda_function.api.invoke_arn
 }

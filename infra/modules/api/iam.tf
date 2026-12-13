@@ -25,8 +25,8 @@ data "aws_iam_policy_document" "api" {
       "dynamodb:Scan",
     ]
     resources = [
-      module.api.table_arn,
-      "${module.api.table_arn}/index/*",
+      aws_dynamodb_table.herd.arn,
+      "${aws_dynamodb_table.herd.arn}/index/*",
     ]
   }
 

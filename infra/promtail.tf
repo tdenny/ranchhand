@@ -1,5 +1,20 @@
 # Ships CloudWatch logs to Grafana Cloud Loki with Grafana's lambda-promtail.
 
+locals {
+  loki_enabled = var.grafana_loki_endpoint != "" && var.grafana_loki_user != ""
+}
+
+data "aws_iam_policy_document" "lambda_assume" {
+  statement {
+    actions = ["sts:AssumeRole"]
+
+    principals {
+      type        = "Service"
+      identifiers = ["lambda.amazonaws.com"]
+    }
+  }
+}
+
 resource "aws_cloudwatch_log_group" "promtail" {
   count = local.loki_enabled ? 1 : 0
 
