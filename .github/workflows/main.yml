@@ -8,6 +8,7 @@ on:
       - "backend/tests/**"
       - "backend/requirements*.txt"
       - "ruff.toml"
+      - "scripts/build-lambda-package.sh"
       - ".github/workflows/**"
   push:
     branches:
@@ -18,6 +19,7 @@ on:
       - "backend/tests/**"
       - "backend/requirements*.txt"
       - "ruff.toml"
+      - "scripts/build-lambda-package.sh"
       - ".github/workflows/**"
   workflow_dispatch:
 
@@ -132,14 +134,7 @@ jobs:
           python-version: '3.13'
 
       - name: Build Lambda package
-        run: |
-          pip install --requirement ../backend/requirements.txt \
-                      --target .build/package \
-                      --platform manylinux2014_aarch64 \
-                      --implementation cp \
-                      --python-version 3.13 \
-                      --only-binary=:all:
-          cp -r ../backend/src/. ./.build/package
+        run: ../scripts/build-lambda-package.sh
 
       - name: Cache lambda-promtail
         id: promtail-cache
@@ -204,14 +199,7 @@ jobs:
           python-version: '3.13'
 
       - name: Build Lambda package
-        run: |
-          pip install --requirement ../backend/requirements.txt \
-                      --target .build/package \
-                      --platform manylinux2014_aarch64 \
-                      --implementation cp \
-                      --python-version 3.13 \
-                      --only-binary=:all:
-          cp -r ../backend/src/. ./.build/package
+        run: ../scripts/build-lambda-package.sh
 
       - name: Cache lambda-promtail
         id: promtail-cache
