@@ -114,7 +114,7 @@ resource "aws_cloudwatch_log_subscription_filter" "api_gateway" {
   count = local.loki_enabled ? 1 : 0
 
   name            = "ranchhand-promtail"
-  log_group_name  = aws_cloudwatch_log_group.api_gateway.name
+  log_group_name  = module.api.access_log_group_name
   filter_pattern  = ""
   destination_arn = aws_lambda_function.promtail[0].arn
 

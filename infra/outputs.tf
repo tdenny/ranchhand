@@ -1,6 +1,6 @@
 output "api_endpoint" {
   description = "Base URL of the API; set as the API_BASE_URL repository variable for the frontend deploy."
-  value       = aws_apigatewayv2_api.api.api_endpoint
+  value       = module.api.api_endpoint
 }
 
 output "frontend_bucket" {

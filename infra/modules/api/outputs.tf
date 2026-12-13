@@ -1,9 +1,9 @@
-output "function_name" {
-  description = "Name of the API Lambda function."
-  value       = aws_lambda_function.api.function_name
+output "api_endpoint" {
+  description = "Base URL of the API."
+  value       = aws_apigatewayv2_api.api.api_endpoint
 }
 
-output "invoke_arn" {
-  description = "ARN API Gateway uses to invoke the API Lambda function."
-  value       = aws_lambda_function.api.invoke_arn
+output "access_log_group_name" {
+  description = "Name of the API Gateway access log group."
+  value       = aws_cloudwatch_log_group.api_gateway.name
 }
