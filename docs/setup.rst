@@ -187,7 +187,8 @@ subscription filter. Leave the variables below empty to disable it.
 
 CI downloads the pinned lambda-promtail release zip (``LAMBDA_PROMTAIL_VERSION``
 and ``LAMBDA_PROMTAIL_SHA256`` in ``.github/workflows/main.yml``) into
-``infra/.build/lambda-promtail.zip``. To plan locally, fetch it yourself:
+``infra/.build/lambda-promtail.zip``. To plan locally, build the API package
+with ``scripts/build-lambda-package.sh`` and fetch lambda-promtail yourself:
 
 .. code-block:: bash
 
