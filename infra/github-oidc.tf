@@ -2,7 +2,6 @@
 #
 #   gha-ranchhand-plan  - read-only; assumable from pull requests and main
 #   gha-ranchhand-apply - can change ranchhand-* resources; assumable only from main
-#   gha-ranchhand-frontend-deploy - can write to the frontend bucket; assumable only from main
 #
 # These roles are deliberately named outside the ranchhand-* pattern the apply role may
 # manage, so a pipeline run cannot edit its own permissions. Change this file with admin
@@ -255,11 +254,14 @@ resource "aws_iam_role_policy" "gha_apply" {
 
 # --- frontend deploy role ---
 
-# Only syncs files into the frontend bucket; it cannot change infrastructure.
-resource "aws_iam_role" "gha_frontend_deploy" {
-  name                 = "gha-ranchhand-frontend-deploy"
-  assume_role_policy   = data.aws_iam_policy_document.gha_apply_trust.json
-  max_session_duration = 3600
+removed {
+  from = aws_iam_role.gha_frontend_deploy
+  lifecycle { destroy = false }
+}
+
+removed {
+  from = aws_iam_role_policy.gha_frontend_deploy
+  lifecycle { destroy = false }
 }
 
 data "aws_iam_policy_document" "gha_frontend_deploy" {
@@ -272,17 +274,6 @@ data "aws_iam_policy_document" "gha_frontend_deploy" {
     actions   = ["s3:PutObject", "s3:DeleteObject"]
     resources = ["arn:aws:s3:::${local.frontend_bucket}/*"]
   }
-}
-
-resource "aws_iam_role_policy" "gha_frontend_deploy" {
-  name   = "frontend-deploy"
-  role   = aws_iam_role.gha_frontend_deploy.id
-  policy = data.aws_iam_policy_document.gha_frontend_deploy.json
-}
-
-output "gha_frontend_deploy_role_arn" {
-  description = "Role for the frontend workflow's deploy job."
-  value       = aws_iam_role.gha_frontend_deploy.arn
 }
 
 output "gha_plan_role_arn" {
