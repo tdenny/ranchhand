@@ -35,7 +35,7 @@ def table(monkeypatch):
                 {"AttributeName": a, "AttributeType": "S"}
                 for a in ("pk", "sk", "number", "status", "date_of_birth", "sire_id", "dam_id")
             ],
-            # Mirrors infra/dynamodb.tf.
+            # Mirrors infra/modules/api/dynamodb.tf.
             GlobalSecondaryIndexes=[
                 {
                     "IndexName": name,

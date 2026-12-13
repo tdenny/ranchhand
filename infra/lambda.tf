@@ -29,7 +29,7 @@ resource "aws_lambda_function" "api" {
 
   environment {
     variables = merge({
-      TABLE_NAME = aws_dynamodb_table.herd.name
+      TABLE_NAME = module.api.table_name
       LOG_LEVEL  = "INFO"
       API_TOKEN  = random_password.api_token.result
 
