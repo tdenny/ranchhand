@@ -18,7 +18,7 @@ resource "aws_lambda_function" "api" {
   timeout       = 10
 
   filename         = var.lambda_zip_path
-  source_code_hash = var.lambda_zip_hash
+  source_code_hash = filebase64sha256(var.lambda_zip_path)
 
   environment {
     variables = merge({

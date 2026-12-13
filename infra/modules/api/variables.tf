@@ -1,10 +1,5 @@
 variable "lambda_zip_path" {
-  description = "Path to the Lambda deployment package."
-  type        = string
-}
-
-variable "lambda_zip_hash" {
-  description = "Base64-encoded SHA-256 of the deployment package; a change redeploys the function."
+  description = "Path to the Lambda deployment package (zip). A change in its contents redeploys the function."
   type        = string
 }
 
