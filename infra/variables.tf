@@ -4,6 +4,16 @@ variable "aws_region" {
   default     = "us-east-2"
 }
 
+variable "frontend_origin" {
+  description = "Origin of the frontend (scheme and host, no trailing slash), allowed to call the API from a browser."
+  type        = string
+
+  validation {
+    condition     = can(regex("^https?://[^/]+$", var.frontend_origin))
+    error_message = "frontend_origin must be a scheme and host with no path or trailing slash."
+  }
+}
+
 variable "github_repository" {
   description = "GitHub repository (owner/name) whose workflows may assume the CI roles."
   type        = string
