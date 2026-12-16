@@ -142,15 +142,6 @@ data "aws_iam_policy_document" "gha_apply" {
   }
 
   statement {
-    sid     = "FrontendBucket"
-    actions = ["s3:*"]
-    resources = [
-      "arn:aws:s3:::ranchhand-frontend-*",
-      "arn:aws:s3:::ranchhand-frontend-*/*",
-    ]
-  }
-
-  statement {
     sid       = "Lambda"
     actions   = ["lambda:*"]
     resources = ["arn:aws:lambda:${var.aws_region}:${local.account_id}:function:ranchhand-*"]
