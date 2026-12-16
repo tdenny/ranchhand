@@ -64,11 +64,6 @@ GitHub. The roles are defined in ``infra/github-oidc.tf``.
    tables, log groups and IAM roles, and to API Gateway and Cognito. Only the
    ``main`` branch may assume it.
 
-``gha-ranchhand-frontend-deploy``
-   Writes to the frontend bucket only (list, put and delete objects). Currently
-   unused, because frontend deploys are paused. Only the ``main`` branch may
-   assume it.
-
 The roles are named outside the ``ranchhand-*`` pattern so the apply role cannot
 change its own permissions. Create or change them with admin credentials, not
 through the pipeline.
