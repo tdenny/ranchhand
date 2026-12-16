@@ -252,18 +252,6 @@ resource "aws_iam_role_policy" "gha_apply" {
   policy = data.aws_iam_policy_document.gha_apply.json
 }
 
-# --- frontend deploy role ---
-
-removed {
-  from = aws_iam_role.gha_frontend_deploy
-  lifecycle { destroy = false }
-}
-
-removed {
-  from = aws_iam_role_policy.gha_frontend_deploy
-  lifecycle { destroy = false }
-}
-
 output "gha_plan_role_arn" {
   description = "Role for the workflow's terraform plan job."
   value       = aws_iam_role.gha_plan.arn
