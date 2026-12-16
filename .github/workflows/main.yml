@@ -27,6 +27,7 @@ env:
   AWS_REGION: us-east-2
   TF_IN_AUTOMATION: "true"
   TF_INPUT: "false"
+  TF_VAR_frontend_origin: ${{ vars.FRONTEND_ORIGIN }}
   TF_VAR_tf_state_bucket: ${{ secrets.TF_STATE_BUCKET }}
   TF_VAR_github_repository: ${{ github.repository }}
   TF_VAR_github_owner_id: ${{ github.repository_owner_id }}

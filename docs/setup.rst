@@ -120,15 +120,14 @@ come from the ``github`` context as ``TF_VAR_github_repository``,
 ``TF_VAR_github_owner_id`` and ``TF_VAR_github_repository_id``. Take the bucket
 name from a GitHub repository variable or secret.
 
-Frontend hosting
-================
+Frontend origin
+===============
 
 The frontend, from `ranchhand-dev/web <https://github.com/ranchhand-dev/web>`_,
-is served from an S3 bucket with website hosting (``infra/s3.tf``). Its website
-origin is the API's ``CORS_ALLOW_ORIGIN``.
-
-Frontend deploys are paused while the project is split into separate
-repositories. The bucket keeps serving the last deployed version.
+is hosted outside this configuration. Its origin (scheme and host, no trailing
+slash) is the API's ``CORS_ALLOW_ORIGIN``. Set it as the repository variable
+``FRONTEND_ORIGIN``, and as ``frontend_origin`` in ``infra/terraform.tfvars``
+to plan locally.
 
 Telemetry 
 =========
