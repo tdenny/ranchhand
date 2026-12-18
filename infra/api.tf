@@ -1,5 +1,5 @@
 module "api" {
-  source = "./modules/api"
+  source = "git::https://github.com/ranchhand-dev/terraform-aws-ranchhand-api.git?ref=v0.1.0"
 
   lambda_zip_path       = "${path.module}/.build/api.zip"
   cors_allow_origin     = var.frontend_origin
