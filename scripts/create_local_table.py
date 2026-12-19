@@ -1,5 +1,4 @@
-"""Create the ranchhand-herd table in DynamoDB Local.
-"""
+"""Create the ranchhand-herd table in DynamoDB Local."""
 
 import boto3
 
