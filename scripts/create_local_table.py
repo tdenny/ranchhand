@@ -1,4 +1,5 @@
-"""Create the ranchhand-herd table (mirrors infra/modules/api/dynamodb.tf) in DynamoDB Local."""
+"""Create the ranchhand-herd table in DynamoDB Local.
+"""
 
 import boto3
 
