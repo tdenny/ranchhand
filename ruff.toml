@@ -1,6 +1,6 @@
 line-length = 120
 target-version = "py313"
-extend-exclude = [".aws-sam", "infra/.build"]
+extend-exclude = [".aws-sam", ".build"]
 
 [lint]
 # pycodestyle, pyflakes, isort, bugbear, pyupgrade, simplify
