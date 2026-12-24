@@ -50,7 +50,7 @@ jobs:
       - name: Stage release assets
         run: |
           mkdir dist
-          cp infra/.build/api.zip dist/ranchhand-api.zip
+          cp .build/api.zip dist/ranchhand-api.zip
           (cd dist && sha256sum ranchhand-api.zip > ranchhand-api.zip.sha256)
 
       - name: Create GitHub release

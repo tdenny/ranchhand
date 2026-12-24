@@ -14,9 +14,9 @@ Architecture
 ============
 
 The API runs as a Python AWS Lambda function behind an API Gateway, with animal
-records stored in DynamoDB. Infrastructure is managed with Terraform in
-``infra/``. See `docs/setup.rst <docs/setup.rst>`_ for the setup
-needed to deploy it.
+records stored in DynamoDB. The infrastructure is defined in the
+`terraform-aws-ranchhand-api <https://github.com/ranchhand-dev/terraform-aws-ranchhand-api>`_
+module.
 
 Local development
 =================
